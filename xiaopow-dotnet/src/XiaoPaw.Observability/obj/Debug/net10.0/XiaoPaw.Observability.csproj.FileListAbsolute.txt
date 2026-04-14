@@ -1,0 +1,12 @@
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\bin\Debug\net10.0\XiaoPaw.Observability.deps.json
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\bin\Debug\net10.0\XiaoPaw.Observability.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\bin\Debug\net10.0\XiaoPaw.Observability.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\XiaoPaw.Observability.csproj.AssemblyReference.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\XiaoPaw.Observability.GeneratedMSBuildEditorConfig.editorconfig
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\XiaoPaw.Observability.AssemblyInfoInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\XiaoPaw.Observability.AssemblyInfo.cs
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\XiaoPaw.Observability.csproj.CoreCompileInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\XiaoPaw.Observability.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\refint\XiaoPaw.Observability.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\XiaoPaw.Observability.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Observability\obj\Debug\net10.0\ref\XiaoPaw.Observability.dll

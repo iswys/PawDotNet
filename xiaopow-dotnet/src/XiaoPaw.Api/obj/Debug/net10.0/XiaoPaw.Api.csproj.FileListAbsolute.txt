@@ -1,0 +1,17 @@
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\bin\Debug\net10.0\XiaoPaw.Api.deps.json
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\bin\Debug\net10.0\XiaoPaw.Api.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\bin\Debug\net10.0\XiaoPaw.Api.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\bin\Debug\net10.0\XiaoPaw.Core.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\bin\Debug\net10.0\XiaoPaw.Session.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\bin\Debug\net10.0\XiaoPaw.Core.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\bin\Debug\net10.0\XiaoPaw.Session.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\XiaoPaw.Api.csproj.AssemblyReference.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\XiaoPaw.Api.GeneratedMSBuildEditorConfig.editorconfig
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\XiaoPaw.Api.AssemblyInfoInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\XiaoPaw.Api.AssemblyInfo.cs
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\XiaoPaw.Api.csproj.CoreCompileInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\XiaoPaw..ED6C84D1.Up2Date
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\XiaoPaw.Api.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\refint\XiaoPaw.Api.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\XiaoPaw.Api.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Api\obj\Debug\net10.0\ref\XiaoPaw.Api.dll

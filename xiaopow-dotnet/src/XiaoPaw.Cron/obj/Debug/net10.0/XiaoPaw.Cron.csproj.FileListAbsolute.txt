@@ -1,0 +1,15 @@
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\bin\Debug\net10.0\XiaoPaw.Cron.deps.json
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\bin\Debug\net10.0\XiaoPaw.Cron.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\bin\Debug\net10.0\XiaoPaw.Cron.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\bin\Debug\net10.0\XiaoPaw.Core.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\bin\Debug\net10.0\XiaoPaw.Core.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\XiaoPaw.Cron.csproj.AssemblyReference.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\XiaoPaw.Cron.GeneratedMSBuildEditorConfig.editorconfig
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\XiaoPaw.Cron.AssemblyInfoInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\XiaoPaw.Cron.AssemblyInfo.cs
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\XiaoPaw.Cron.csproj.CoreCompileInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\XiaoPaw..07A19B67.Up2Date
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\XiaoPaw.Cron.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\refint\XiaoPaw.Cron.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\XiaoPaw.Cron.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Cron\obj\Debug\net10.0\ref\XiaoPaw.Cron.dll

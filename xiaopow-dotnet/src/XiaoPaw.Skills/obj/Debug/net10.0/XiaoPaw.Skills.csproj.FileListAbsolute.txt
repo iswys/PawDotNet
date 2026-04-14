@@ -1,0 +1,15 @@
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\XiaoPaw.Skills.csproj.AssemblyReference.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\XiaoPaw.Skills.GeneratedMSBuildEditorConfig.editorconfig
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\XiaoPaw.Skills.AssemblyInfoInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\XiaoPaw.Skills.AssemblyInfo.cs
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\XiaoPaw.Skills.csproj.CoreCompileInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\bin\Debug\net10.0\XiaoPaw.Skills.deps.json
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\bin\Debug\net10.0\XiaoPaw.Skills.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\bin\Debug\net10.0\XiaoPaw.Skills.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\bin\Debug\net10.0\XiaoPaw.Core.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\bin\Debug\net10.0\XiaoPaw.Core.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\XiaoPaw..349EDD52.Up2Date
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\XiaoPaw.Skills.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\refint\XiaoPaw.Skills.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\XiaoPaw.Skills.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Skills\obj\Debug\net10.0\ref\XiaoPaw.Skills.dll

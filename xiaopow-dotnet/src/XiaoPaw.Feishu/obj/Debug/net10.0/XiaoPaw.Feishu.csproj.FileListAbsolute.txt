@@ -1,0 +1,15 @@
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\XiaoPaw.Feishu.csproj.AssemblyReference.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\XiaoPaw.Feishu.GeneratedMSBuildEditorConfig.editorconfig
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\XiaoPaw.Feishu.AssemblyInfoInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\XiaoPaw.Feishu.AssemblyInfo.cs
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\XiaoPaw.Feishu.csproj.CoreCompileInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\bin\Debug\net10.0\XiaoPaw.Feishu.deps.json
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\bin\Debug\net10.0\XiaoPaw.Feishu.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\bin\Debug\net10.0\XiaoPaw.Feishu.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\bin\Debug\net10.0\XiaoPaw.Core.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\bin\Debug\net10.0\XiaoPaw.Core.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\XiaoPaw..D636A2AC.Up2Date
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\XiaoPaw.Feishu.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\refint\XiaoPaw.Feishu.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\XiaoPaw.Feishu.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Feishu\obj\Debug\net10.0\ref\XiaoPaw.Feishu.dll

@@ -1,0 +1,11 @@
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\bin\Debug\net10.0\XiaoPaw.Core.deps.json
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\bin\Debug\net10.0\XiaoPaw.Core.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\bin\Debug\net10.0\XiaoPaw.Core.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\obj\Debug\net10.0\XiaoPaw.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\obj\Debug\net10.0\XiaoPaw.Core.AssemblyInfoInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\obj\Debug\net10.0\XiaoPaw.Core.AssemblyInfo.cs
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\obj\Debug\net10.0\XiaoPaw.Core.csproj.CoreCompileInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\obj\Debug\net10.0\XiaoPaw.Core.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\obj\Debug\net10.0\refint\XiaoPaw.Core.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\obj\Debug\net10.0\XiaoPaw.Core.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Core\obj\Debug\net10.0\ref\XiaoPaw.Core.dll

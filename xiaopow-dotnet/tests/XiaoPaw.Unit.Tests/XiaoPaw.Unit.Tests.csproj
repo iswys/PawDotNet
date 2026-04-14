@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\XiaoPaw.Core\XiaoPaw.Core.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Feishu\XiaoPaw.Feishu.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Agents\XiaoPaw.Agents.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Session\XiaoPaw.Session.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Cron\XiaoPaw.Cron.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Cleanup\XiaoPaw.Cleanup.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Observability\XiaoPaw.Observability.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Api\XiaoPaw.Api.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Skills\XiaoPaw.Skills.csproj" />
+    <ProjectReference Include="..\..\src\XiaoPaw.Host\XiaoPaw.Host.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="coverlet.collector">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+  </ItemGroup>
+</Project>

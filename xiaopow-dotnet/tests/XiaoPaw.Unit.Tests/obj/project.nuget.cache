@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dgSpecHash": "3OOGfp4nncg=",
+  "success": false,
+  "projectFilePath": "c:\\code\\xiaopow-main\\xiaopow-main\\dotnet\\tests\\XiaoPaw.Unit.Tests\\XiaoPaw.Unit.Tests.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1011",
+      "level": "Error",
+      "message": "以下 PackageVersion 项无法指定浮动版本: Microsoft.Agents.Core, Microsoft.Agents.AI, Microsoft.Extensions.AI, Microsoft.Extensions.Hosting, ModelContextProtocol, Quartz, Quartz.Extensions.Hosting, prometheus-net.AspNetCore, FluentValidation, NetEscapades.Configuration.Yaml, xunit, xunit.runner.visualstudio, Moq, coverlet.collector, Microsoft.NET.Test.Sdk。有关如何使用中央包管理为项目启用此功能的详细信息，请访问 https://aka.ms/nu1011",
+      "projectPath": "c:\\code\\xiaopow-main\\xiaopow-main\\dotnet\\tests\\XiaoPaw.Unit.Tests\\XiaoPaw.Unit.Tests.csproj",
+      "filePath": "c:\\code\\xiaopow-main\\xiaopow-main\\dotnet\\tests\\XiaoPaw.Unit.Tests\\XiaoPaw.Unit.Tests.csproj",
+      "targetGraphs": []
+    }
+  ]
+}

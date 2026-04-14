@@ -1,0 +1,15 @@
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\XiaoPaw.Session.csproj.AssemblyReference.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\XiaoPaw.Session.GeneratedMSBuildEditorConfig.editorconfig
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\XiaoPaw.Session.AssemblyInfoInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\XiaoPaw.Session.AssemblyInfo.cs
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\XiaoPaw.Session.csproj.CoreCompileInputs.cache
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\bin\Debug\net10.0\XiaoPaw.Session.deps.json
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\bin\Debug\net10.0\XiaoPaw.Session.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\bin\Debug\net10.0\XiaoPaw.Session.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\bin\Debug\net10.0\XiaoPaw.Core.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\bin\Debug\net10.0\XiaoPaw.Core.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\XiaoPaw..CF5E191D.Up2Date
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\XiaoPaw.Session.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\refint\XiaoPaw.Session.dll
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\XiaoPaw.Session.pdb
+C:\code\xiaopow-main\xiaopow-main\dotnet\src\XiaoPaw.Session\obj\Debug\net10.0\ref\XiaoPaw.Session.dll

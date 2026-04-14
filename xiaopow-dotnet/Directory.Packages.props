@@ -1,0 +1,34 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Microsoft Agents -->
+    <PackageVersion Include="Microsoft.Agents.Core" Version="1.0.1" />
+    <PackageVersion Include="Microsoft.Agents.AI" Version="1.1.0" />
+    <!-- Microsoft Extensions -->
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="10.4.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="10.4.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="9.0.0" />
+    <!-- OpenAI SDK（用于 DashScope 兼容接入） -->
+    <PackageVersion Include="OpenAI" Version="2.9.1" />
+    <!-- MCP -->
+    <PackageVersion Include="ModelContextProtocol" Version="1.0.0" />
+    <!-- Quartz -->
+    <PackageVersion Include="Quartz" Version="3.15.0" />
+    <PackageVersion Include="Quartz.Extensions.Hosting" Version="3.15.0" />
+    <!-- Observability -->
+    <PackageVersion Include="prometheus-net.AspNetCore" Version="8.0.0" />
+    <!-- Validation -->
+    <PackageVersion Include="FluentValidation" Version="11.0.0" />
+    <!-- Configuration -->
+    <PackageVersion Include="NetEscapades.Configuration.Yaml" Version="3.0.0" />
+    <!-- Testing -->
+    <PackageVersion Include="xunit" Version="2.9.0" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageVersion Include="Moq" Version="4.20.72" />
+    <PackageVersion Include="coverlet.collector" Version="6.0.2" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+  </ItemGroup>
+</Project>

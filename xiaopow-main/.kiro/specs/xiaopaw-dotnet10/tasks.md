@@ -1,0 +1,269 @@
+# Implementation Plan: XiaoPaw .NET 10
+
+## Overview
+
+将现有 Python 3.12 + CrewAI 实现功能对等移植到 C# 14 / .NET 10，在工作区根目录新建 `dotnet/` 目录，独立于 Python 版本运行。按模块从底层到顶层逐步构建：项目结构 → 核心模型 → 飞书协议层 → 会话管理 → Agent 工厂 → Skills → 定时任务 → 清理服务 → 可观测性 → 测试 API → Host 编排。
+
+## Tasks
+
+- [x] 1. 初始化解决方案结构与 NuGet 包管理
+  - 在工作区根目录创建 `dotnet/` 目录及子目录结构（`src/`、`tests/`、`skills/`、`data/`）
+  - 创建 `dotnet/XiaoPaw.sln`，添加所有 src 和 tests 项目引用
+  - 创建 `dotnet/Directory.Packages.props`，声明所有 NuGet 包的固定主版本（Microsoft.Agents.Core 1.0.*、Microsoft.Agents.AI 1.0.*、Microsoft.Extensions.AI 9.*、ModelContextProtocol 1.0.*、Quartz 3.15.*、Quartz.Extensions.Hosting 3.15.*、prometheus-net.AspNetCore 8.*、FluentValidation 11.*、NetEscapades.Configuration.Yaml 3.*、xunit 2.*、Moq 4.*、coverlet.collector 6.*）
+  - 创建 10 个 src 项目（`XiaoPaw.Core`、`XiaoPaw.Feishu`、`XiaoPaw.Agents`、`XiaoPaw.Session`、`XiaoPaw.Cron`、`XiaoPaw.Cleanup`、`XiaoPaw.Observability`、`XiaoPaw.Api`、`XiaoPaw.Skills`、`XiaoPaw.Host`），每个 `.csproj` 设置 `<TargetFramework>net10.0</TargetFramework>`、`<LangVersion>14</LangVersion>`、`<Nullable>enable</Nullable>`、`<ImplicitUsings>enable</ImplicitUsings>`
+  - 创建 2 个 tests 项目（`XiaoPaw.Unit.Tests`、`XiaoPaw.Integration.Tests`），引用 xunit、Moq、coverlet.collector
+  - 按设计文档配置项目间依赖引用（Core ← Feishu/Session/Agents/Skills/Cron/Cleanup/Api；Host → 所有）
+  - 从 `xiaopaw/skills/` 完整复制目录树到 `dotnet/skills/`，保留所有子目录和文件
+  - 创建 `dotnet/data/` 空目录结构（`sessions/`、`traces/`、`cron/`、`logs/`、`workspace/.config/`、`workspace/sessions/`）
+  - 在 `.gitignore` 中添加 `dotnet/data/`，在 `dotnet/data/workspace/.config/` 添加 `.gitkeep`
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10_
+
+- [x] 2. 实现 XiaoPaw.Core 核心数据模型与接口
+  - [x] 2.1 实现核心 record 类型与 ISenderProtocol 接口
+    - 在 `XiaoPaw.Core` 中定义 `record Attachment(string MsgType, string FileKey, string FileName)`
+    - 定义 `record InboundMessage(string RoutingKey, string Content, string MsgId, string RootId, string SenderId, long Ts, bool IsCron = false, Attachment? Attachment = null)`
+    - 定义 `ISenderProtocol` 接口，包含 `SendAsync`、`SendThinkingAsync`、`UpdateCardAsync`、`SendTextAsync` 方法
+    - 定义 `record SessionEntry(string Id, string CreatedAt, bool Verbose, int MessageCount)`
+    - 定义 `record MessageEntry(string Role, string Content, long Ts, string? FeishuMsgId = null)`
+    - 定义 `CronJob`、`CronSchedule`（支持 kind: once/interval/cron）、`CronPayload`、`CronState` 模型
+    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
+
+- [x] 3. 实现 XiaoPaw.Feishu — RoutingKeyResolver 与 FeishuTokenProvider
+  - [x] 3.1 实现 RoutingKeyResolver 纯静态函数
+    - 在 `XiaoPaw.Feishu` 中创建 `RoutingKeyResolver` 静态类
+    - 实现 `Resolve(string chatType, string senderId, string chatId, string? threadId)` 方法，按规则返回 `p2p:{senderId}`、`group:{chatId}`、`thread:{chatId}:{threadId}`
+    - _Requirements: 3.13, 3.14, 3.15_
+  - [ ]* 3.2 为 RoutingKeyResolver 编写属性测试（Property 1）
+    - **Property 1: RoutingKeyResolver 输出格式与前缀唯一性**
+    - 使用 FsCheck，对任意合法 `(chatType, senderId, chatId, threadId)` 组合验证：输出以 `p2p:`/`group:`/`thread:` 之一开头，三种前缀互不重叠，冒号后非空
+    - **Validates: Requirements 3.13, 3.15, 18.5**
+  - [ ]* 3.3 为 RoutingKeyResolver 编写单元测试
+    - 覆盖 p2p、group（无 threadId）、thread（有 threadId）三种 chat_type
+    - 覆盖 threadId 为 null/empty/非空的边界情况
+    - _Requirements: 3.13, 18.10_
+  - [x] 3.4 实现 FeishuTokenProvider
+    - 实现 `IFeishuTokenProvider` 接口与 `FeishuTokenProvider` 类
+    - 内部维护 `_token` 和 `_expiresAt`，TTL 2h，提前 5min 触发刷新
+    - 调用 `POST /open-apis/v1/auth/tenant_access_token/internal` 获取 token
+    - _Requirements: 3.2_
+  - [ ]* 3.5 为 FeishuTokenProvider 编写单元测试
+    - 测试 token 在到期前 5min 触发刷新
+    - _Requirements: 3.2, 18.8_
+
+- [x] 4. 实现 XiaoPaw.Feishu — FeishuWebSocketClient
+  - [x] 4.1 实现三步握手与帧路由
+    - 实现 `FeishuWebSocketClient : IHostedService`
+    - 三步握手：GetToken → GetEndpoint（`POST /open-apis/v1/connections/endpoint`）→ `ClientWebSocket.ConnectAsync`
+    - 帧路由：type=1 → Pong，type=2 → OnEvent，type=3 → OnConnAck
+    - 暴露 `OnMessageAsync` 和 `OnBotAddedAsync` 回调委托
+    - _Requirements: 3.1, 3.3, 3.4, 3.5_
+  - [x] 4.2 实现消息类型解析与 allowed_chats 过滤
+    - 解析 `im.message.receive_v1` 事件，支持 text/post/image/file 消息类型
+    - text：提取 content JSON 中的纯文本
+    - post：提取所有 `tag=="text"` 元素，拼接 zh_cn 标题
+    - image/file：填充 `Attachment` 字段
+    - 实现 `allowed_chats` 白名单过滤（p2p 消息始终放行）
+    - 解析 `im.chat.member.bot.added_v1` 事件，调用 `OnBotAddedAsync`
+    - _Requirements: 3.6, 3.7, 3.9, 3.10, 3.11, 3.12_
+  - [x] 4.3 实现断线重连退避策略
+    - 重连延迟序列 `[1s, 5s, 30s]`，超出后固定 30s
+    - 每次重连前重新执行三步握手
+    - _Requirements: 3.8_
+  - [ ]* 4.4 为 FeishuWebSocketClient 编写属性测试（Property 4）
+    - **Property 4: FeishuWebSocketClient 帧路由完备性**
+    - 对任意 type ∈ {1, 2, 3} 的合法帧，验证路由到且仅路由到对应处理器，不丢帧、不重复路由
+    - **Validates: Requirements 3.3, 3.4, 3.5, 18.5**
+  - [ ]* 4.5 为 FeishuWebSocketClient 编写单元测试
+    - 测试 token 刷新时机、Ping/Pong 帧交换、重连退避序列 [1s,5s,30s]、allowed_chats 白名单过滤
+    - _Requirements: 3.8, 3.12, 18.8_
+
+- [x] 5. 实现 XiaoPaw.Feishu — FeishuSender 与 FeishuDownloader
+  - [x] 5.1 实现 FeishuSender
+    - 实现 `FeishuSender : ISenderProtocol`
+    - `SendAsync`：p2p → `POST /im/v1/messages` receive_id_type=open_id；group → chat_id；thread+rootId → `POST /im/v1/messages/{rootId}/reply` reply_in_thread=true；thread+空rootId → 降级为 chat_id
+    - `SendThinkingAsync`：发送 loading 交互卡片，返回 card_msg_id
+    - `UpdateCardAsync`：`PATCH /im/v1/messages/{cardMsgId}`
+    - 重试：最多 3 次，退避 1s/2s/4s，UUID 幂等键；全部失败则记录结构化错误日志并抛出异常
+    - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9_
+  - [ ]* 5.2 为 FeishuSender 编写单元测试
+    - 覆盖 p2p/group/thread 三种路由、thread+空 rootId 降级、重试退避、UpdateCard
+    - _Requirements: 4.2, 4.3, 4.4, 18.9_
+  - [x] 5.3 实现 FeishuDownloader
+    - `DownloadAsync(msgId, attachment, sessionId)`：调用 `GET /im/v1/messages/{msgId}/resources/{fileKey}?type={image|file}`
+    - 保存至 `dotnet/data/workspace/sessions/{sessionId}/uploads/{fileName}`，目录不存在时自动创建
+    - 成功返回本地路径，失败记录日志返回 null
+    - _Requirements: 5.1, 5.2, 5.3, 5.4_
+
+- [x] 6. 实现 XiaoPaw.Session — SessionManager
+  - [x] 6.1 实现 SessionManager 核心读写逻辑
+    - 实现 `ISessionManager` 接口与 `SessionManager` 类
+    - `GetOrCreateAsync`：routing_key 无 session 时创建新 `SessionEntry`（id 格式 `s-{uuid12}`），原子写入 index.json（write-then-rename）
+    - `CreateNewSessionAsync`：创建新 session，替换 active_session_id
+    - `UpdateVerboseAsync`：更新 Verbose 标志，原子持久化
+    - `LoadHistoryAsync`：读取 JSONL 文件，返回 `IReadOnlyList<MessageEntry>`，支持 maxTurns 截断
+    - `AppendAsync`：追加 MessageEntry 到 JSONL，`FileStream.FlushAsync(flushToDisk: true)` 确保持久化
+    - `ClearAllAsync`：清空所有 session 数据
+    - `_index_lock`（SemaphoreSlim(1,1)）保护 index.json；`_jsonl_locks`（ConcurrentDictionary）per-session 保护 JSONL
+    - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9_
+  - [ ]* 6.2 为 SessionManager JSONL 编写属性测试（Property 2）
+    - **Property 2: SessionManager JSONL round-trip**
+    - 对任意合法 `MessageEntry`（任意 role、content、ts、feishuMsgId 组合），序列化为 JSONL 行再反序列化，应得到等价对象
+    - **Validates: Requirements 7.10, 18.5**
+  - [ ]* 6.3 为 SessionManager 编写属性测试（Property 5）
+    - **Property 5: SessionManager index.json 与 JSONL 文件一致性**
+    - 对任意 `GetOrCreateAsync` 调用序列，执行后 index.json 中每个 active_session_id 对应的 JSONL 文件必须存在于磁盘
+    - **Validates: Requirements 7.3, 7.4, 16.4**
+  - [ ]* 6.4 为 SessionManager 编写单元测试
+    - 覆盖 GetOrCreate 创建/复用、CreateNew 切换 active、UpdateVerbose、LoadHistory 截断、Append 写入、ClearAll
+    - _Requirements: 7.3, 7.4, 7.5, 7.6, 7.8, 7.9_
+
+- [x] 7. Checkpoint — 确保底层模块测试通过
+  - 确保所有测试通过，如有问题请向用户反馈。
+
+- [x] 8. 实现 XiaoPaw.Skills — SkillLoader 与 McpClient
+  - [x] 8.1 实现 SkillLoader
+    - 扫描 `dotnet/skills/` 目录，解析每个 `SKILL.md` 的 YAML frontmatter，提取 name/description/type/version
+    - 无效或缺失 frontmatter 时记录 warning 并跳过，不崩溃
+    - 支持渐进式披露：先返回可用 skill 列表，再接受 skill_name + task 执行
+    - _Requirements: 9.1, 9.3, 9.4_
+  - [ ]* 8.2 为 SkillLoader 编写属性测试（Property 3）
+    - **Property 3: SkillLoader frontmatter 解析幂等性**
+    - 对任意合法 SKILL.md frontmatter 内容，调用 `SkillLoader.ParseFrontmatter` 两次，应产生等价的 `SkillMetadata` 对象
+    - **Validates: Requirements 9.5, 18.5**
+  - [ ]* 8.3 为 SkillLoader 编写单元测试
+    - 测试 frontmatter 解析幂等性、无效 frontmatter 跳过、progressive disclosure
+    - _Requirements: 9.1, 9.3, 9.4, 9.5_
+  - [x] 8.4 实现 McpClient 集成
+    - 使用 `ModelContextProtocol` NuGet 包（MCP C# SDK v1.0）连接 AIO-Sandbox HTTP 端点 `http://localhost:8022/mcp`
+    - 通过 `IHttpClientFactory` 复用 `HttpClient`，不为每次请求创建新实例
+    - _Requirements: 9.2, 9.6_
+
+- [x] 9. 实现 XiaoPaw.Agents — DashScopeClient、MainAgentFactory、SkillAgentFactory
+  - [x] 9.1 实现 DashScopeClient
+    - 实现 `DashScopeClient : IChatClient`（Microsoft.Extensions.AI）
+    - 调用 DashScope 兼容 OpenAI API 端点 `https://dashscope.aliyuncs.com/compatible-mode/v1`，模型 `qwen3-max`
+    - _Requirements: 8.6_
+  - [x] 9.2 实现 MainAgentFactory
+    - 实现 `IMainAgentFactory`，`BuildAgentFn()` 每次调用重建 Agent 实例（防状态污染）
+    - 从 `agents/config/agents.yaml` 加载 Agent 人设（role/goal/backstory），不硬编码
+    - 注入 `SkillLoaderTool` 作为唯一能力扩展工具；`IntermediateTool` 可选注入用于可观测性
+    - 传入 user_message、history、session_id、routing_key、verbose 标志
+    - verbose=false 时抑制中间推理步骤
+    - 凭证绝不传入 Agent 上下文（NON-NEGOTIABLE）
+    - _Requirements: 8.1, 8.2, 8.3, 8.5, 8.7, 8.8, 17.1_
+  - [x] 9.3 实现 SkillAgentFactory
+    - 实现 `ISkillAgentFactory`，`BuildSkillAgentAsync` 每次调用重建 sub-agent 实例
+    - _Requirements: 8.4, 17.2_
+
+- [x] 10. 实现 XiaoPaw.Host — Runner 执行引擎
+  - [x] 10.1 实现 Channel 队列与 Worker 管理
+    - 实现 `Runner : IHostedService`
+    - `_channels: Dictionary<string, Channel<InboundMessage>>`，`_workers: Dictionary<string, Task>`
+    - `_dispatch_lock: SemaphoreSlim(1,1)` 保护字典操作
+    - `DispatchAsync`：将消息入队对应 routing_key 的 Channel
+    - Worker 空闲超时 300s 后取消并从字典移除
+    - `ShutdownAsync`：取消所有 worker，记录未处理消息 warning
+    - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.13_
+  - [x] 10.2 实现 Slash 命令处理
+    - 拦截以 `/` 开头的消息，不调用 Agent
+    - 实现 `/new`、`/verbose on|off`、`/verbose`（查询）、`/status`、`/help`；未知命令透传给 Agent
+    - `/new` 调用 `SessionManager.CreateNewSessionAsync`，回复新 session ID
+    - _Requirements: 6.6, 6.7, 6.8_
+  - [x] 10.3 实现消息处理主流程
+    - 非 slash 消息：GetOrCreateAsync → LoadHistoryAsync → SendThinkingAsync → 调用 agent_fn → AppendAsync → UpdateCardAsync
+    - thread: routing_key 时将 `InboundMessage.RootId` 传给 SendThinkingAsync 和 SendAsync
+    - Attachment 存在时先调用 FeishuDownloader 下载，构造沙盒路径消息
+    - Agent 抛出异常：记录日志，通过 ISenderProtocol 发送降级错误消息，丢弃 Agent 实例
+    - UpdateCardAsync 失败：降级为 SendAsync
+    - _Requirements: 6.9, 6.10, 6.11, 6.12_
+  - [ ]* 10.4 为 Runner 编写单元测试
+    - 覆盖所有 Slash 命令（/new /verbose on/off /verbose /status /help 及未知命令透传）
+    - 覆盖附件下载路径、UpdateCard 失败降级、Worker 空闲超时
+    - _Requirements: 6.6, 6.7, 6.8, 6.10, 6.12, 18.6_
+
+- [x] 11. 实现 XiaoPaw.Cron — CronService
+  - [x] 11.1 实现 CronService
+    - 实现 `CronService : IHostedService`，使用 Quartz.NET 3.x 调度
+    - 从 `dotnet/data/cron/tasks.json` 加载 `CronJob` 列表
+    - 支持 kind: once（at_ms 触发，delete_after_run 时删除 job）、interval（every_ms 间隔）、cron（Quartz cron 表达式）
+    - enabled=false 的 job 跳过调度
+    - 触发时构造 `InboundMessage(IsCron=true)` 并调用 `Runner.DispatchAsync`
+    - `FileSystemWatcher` 监听 tasks.json 变更，5s 内防抖后热重载
+    - tasks.json 解析失败时记录错误，保留上次成功配置
+    - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7_
+
+- [x] 12. 实现 XiaoPaw.Cleanup — CleanupService
+  - [x] 12.1 实现 CleanupService
+    - 实现 `CleanupService : IHostedService`
+    - `SweepAsync`：清理 tmp（>1天）、uploads（>7天）、outputs（>30天）、traces（>30天）、*.jsonl（>365天）
+    - 文件删除失败记录 warning，继续处理其他文件
+    - `_lock: SemaphoreSlim(1,1)` 防止并发 sweep，重入时记录 warning 并跳过
+    - 文件系统操作通过 `Task.Run` 在后台线程执行
+    - 启动时写入 `dotnet/data/workspace/.config/feishu.json` 和 `baidu.json`，文件权限 Unix 0o600 / Windows FileSecurity ACL
+    - 启动时创建所有必要 workspace 子目录
+    - 凭证写入失败时记录 fatal 并阻止服务启动
+    - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9_
+
+- [x] 13. 实现 XiaoPaw.Observability — ObservabilityService
+  - [x] 13.1 实现 ObservabilityService
+    - 配置 `Microsoft.Extensions.Logging` 输出 JSON 结构化日志到控制台和滚动文件 `dotnet/data/logs/xiaopaw.log`（50MB×5）
+    - 使用 `prometheus-net` 暴露 Prometheus 指标端点 `http://127.0.0.1:9100/metrics`
+    - 定义并更新指标：`runner_workers_active`（Gauge）、`runner_queue_size`（Gauge）、`feishu_events_total`（Counter）、`inbound_messages_total`（Counter）、`errors_total`（Counter）
+    - 确保日志输出中不包含任何凭证值（app_secret、api_key）
+    - 全模块使用 `ILogger<T>` 注入，禁止 `Console.WriteLine`
+    - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5_
+
+- [x] 14. 实现 XiaoPaw.Api — TestApiServer 与 CaptureSender
+  - [x] 14.1 实现 CaptureSender
+    - 实现 `CaptureSender : ISenderProtocol`
+    - 使用 `ConcurrentDictionary<string, string>` 按 routing_key 存储捕获的回复
+    - _Requirements: 13.4_
+  - [x] 14.2 实现 TestApiServer
+    - 实现 `TestApiServer : IHostedService`，仅 `debug.enable_test_api=true` 时启动
+    - 绑定 `127.0.0.1:9090`，使用 ASP.NET Core 10 Minimal API
+    - `POST /api/test/message`：接受 `TestRequest`（routing_key、content、sender_id），分发合成 InboundMessage，等待 CaptureSender 捕获回复，返回 `TestResponse`
+    - `DELETE /api/test/sessions`：调用 `SessionManager.ClearAllAsync`
+    - FluentValidation 校验：routing_key 或 content 为空时返回 HTTP 400
+    - _Requirements: 13.1, 13.2, 13.3, 13.5, 13.6_
+  - [ ]* 14.3 为 TestApiServer 编写属性测试（Property 6）
+    - **Property 6: TestApiServer 空输入拒绝**
+    - 对任意 routing_key 为空或 content 为空的 TestRequest，验证返回 HTTP 400，且响应体不包含凭证字段
+    - **Validates: Requirements 13.6, 15.5**
+  - [ ]* 14.4 为 TestApiServer 与 CaptureSender 编写单元测试
+    - 测试空 routing_key 返回 400、空 content 返回 400、正常请求返回 reply
+    - 测试 CaptureSender 并发写入安全性
+    - _Requirements: 13.6, 15.4, 15.5_
+
+- [x] 15. 实现 XiaoPaw.Host — Generic Host 启动编排与配置加载
+  - [x] 15.1 实现 Generic Host 与 DI 注册
+    - 使用 `Host.CreateDefaultBuilder()` 构建应用 Host
+    - 注册所有服务为 `IHostedService`，按依赖顺序启动：ObservabilityService → CleanupService → SessionManager → Runner → CronService → FeishuWebSocketClient → TestApiServer（仅 debug）
+    - 将 `FeishuWebSocketClient.OnMessageAsync` 连接到 `Runner.DispatchAsync`
+    - _Requirements: 14.1, 14.2, 14.3_
+  - [x] 15.2 实现配置加载与启动校验
+    - 使用 `NetEscapades.Configuration.Yaml` 从 `dotnet/config.yaml` 加载配置
+    - 必填配置项（feishu.app_id、feishu.app_secret）缺失时记录 fatal 并以非零退出码退出
+    - 处理 SIGTERM/SIGINT 信号，优雅停止所有服务，等待 Runner 处理完 in-flight 消息
+    - _Requirements: 14.4, 14.5, 14.6_
+
+- [x] 16. Checkpoint — 集成测试与覆盖率验收
+  - [x] 16.1 编写端到端集成测试
+    - 在 `XiaoPaw.Integration.Tests` 中使用 `TestApiServer` + `CaptureSender`（不连接真实飞书/LLM）
+    - 发送消息 → 验证返回非空回复
+    - `SessionManager` 使用真实文件系统（临时目录）
+    - `CleanupService` sweep 真实文件删除
+    - 所有集成测试标注 `[Trait("Category", "Integration")]`
+    - _Requirements: 18.3, 18.7_
+  - [ ]* 16.2 验证覆盖率门禁
+    - 运行 `dotnet test --collect:"XPlat Code Coverage"` 验证 src/ 项目覆盖率 ≥ 80%
+    - 在 `Directory.Packages.props` 或 CI 配置中设置 `<CoverletThreshold>80</CoverletThreshold>`
+    - _Requirements: 18.1_
+  - 确保所有测试通过，如有问题请向用户反馈。
+
+## Notes
+
+- 标注 `*` 的子任务为可选项，可跳过以加快 MVP 交付
+- 每个任务引用具体需求条款以保证可追溯性
+- Checkpoint 任务确保增量验证
+- 属性测试（PBT）验证系统的普遍正确性属性，单元测试验证具体示例和边界情况
+- 凭证安全为 NON-NEGOTIABLE，任何任务中均不得将凭证传入 LLM 上下文或日志

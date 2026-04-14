@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\XiaoPaw.Core\XiaoPaw.Core.csproj" />
+    <ProjectReference Include="..\XiaoPaw.Feishu\XiaoPaw.Feishu.csproj" />
+    <ProjectReference Include="..\XiaoPaw.Agents\XiaoPaw.Agents.csproj" />
+    <ProjectReference Include="..\XiaoPaw.Session\XiaoPaw.Session.csproj" />
+    <ProjectReference Include="..\XiaoPaw.Cron\XiaoPaw.Cron.csproj" />
+    <ProjectReference Include="..\XiaoPaw.Cleanup\XiaoPaw.Cleanup.csproj" />
+    <ProjectReference Include="..\XiaoPaw.Observability\XiaoPaw.Observability.csproj" />
+    <ProjectReference Include="..\XiaoPaw.Api\XiaoPaw.Api.csproj" />
+    <ProjectReference Include="..\XiaoPaw.Skills\XiaoPaw.Skills.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NetEscapades.Configuration.Yaml" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
+  </ItemGroup>
+</Project>

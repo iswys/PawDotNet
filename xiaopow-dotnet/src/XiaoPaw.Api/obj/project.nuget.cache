@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "Q2D0teF5we0=",
+  "success": true,
+  "projectFilePath": "C:\\code\\xiaopow-main\\xiaopow-main\\dotnet\\src\\XiaoPaw.Api\\XiaoPaw.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\admin\\.nuget\\packages\\fluentvalidation\\11.0.0\\fluentvalidation.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
